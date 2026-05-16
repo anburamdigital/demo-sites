@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUMMIT 2025 — Design & Technology Conference</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08080d;--white:#f0f0f5;--yellow:#f5c518;--pink:#ff3a6e;--mid:#666}
+body{background:var(--bg);color:var(--white);font-family:'Manrope',sans-serif}
+nav{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;position:fixed;width:100%;z-index:100;background:linear-gradient(var(--bg),transparent)}
+.logo{font-family:'Anton',sans-serif;font-size:1.5rem;letter-spacing:.1em;color:var(--yellow)}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav a{text-decoration:none;color:var(--white);font-size:.82rem;font-weight:600;opacity:.7;transition:.2s}
+nav a:hover{opacity:1;color:var(--yellow)}
+.tickets-btn{background:var(--yellow);color:var(--bg);padding:.6rem 1.5rem;font-weight:800;font-size:.8rem;font-family:'Manrope',sans-serif;border:none;cursor:pointer;transition:.2s}
+.tickets-btn:hover{background:var(--pink);color:#fff}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:0 2rem}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:50px 50px}
+.glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(#f5c51833,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-content{position:relative;z-index:1}
+.hero-dates{font-size:.78rem;letter-spacing:.4em;text-transform:uppercase;color:var(--yellow);margin-bottom:2rem}
+h1{font-family:'Anton',sans-serif;font-size:clamp(5rem,16vw,15rem);line-height:.85;letter-spacing:.02em;margin-bottom:2rem}
+h1 .outline{-webkit-text-stroke:2px var(--yellow);color:transparent}
+.hero-sub{font-size:1.1rem;opacity:.6;margin-bottom:.5rem}
+.hero-city{font-size:1.5rem;font-weight:800;color:var(--yellow);margin-bottom:3rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center}
+.btn{padding:1rem 2.5rem;font-size:.85rem;font-weight:800;font-family:'Manrope',sans-serif;cursor:pointer;transition:.3s;border:none;letter-spacing:.05em}
+.btn-yellow{background:var(--yellow);color:var(--bg)}
+.btn-yellow:hover{background:var(--pink);color:#fff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border:1.5px solid #ffffff44}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+.countdown{padding:4rem 3rem;display:grid;grid-template-columns:repeat(4,1fr);max-width:700px;margin:0 auto;gap:1px;background:#ffffff11}
+.count-box{background:var(--bg);padding:2rem;text-align:center}
+.count-num{font-family:'Anton',sans-serif;font-size:3.5rem;color:var(--yellow);line-height:1}
+.count-label{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.4;margin-top:.3rem}
+.speakers{padding:8rem 3rem}
+.section-header{margin-bottom:4rem}
+.section-header small{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--yellow)}
+.section-header h2{font-family:'Anton',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:.9;margin-top:.5rem}
+.speakers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff0f}
+.speaker-card{background:var(--bg);padding:2rem 1.5rem;transition:.4s;position:relative;overflow:hidden}
+.speaker-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--yellow),var(--pink));transform:scaleX(0);transition:.4s;transform-origin:left}
+.speaker-card:hover::before{transform:scaleX(1)}
+.speaker-card:hover{background:#ffffff06}
+.speaker-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#f5c51844,#ff3a6e44);display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:1.2rem;border:1px solid #ffffff11}
+.speaker-card h3{font-size:1rem;font-weight:700;margin-bottom:.2rem}
+.speaker-card p{font-size:.78rem;color:var(--yellow);margin-bottom:.5rem}
+.speaker-company{font-size:.72rem;opacity:.4}
+.schedule{padding:8rem 3rem;background:#0f0f18}
+.schedule h2{font-family:'Anton',sans-serif;font-size:5rem;margin-bottom:3rem}
+.day-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid #ffffff11}
+.day-tab{padding:.8rem 2rem;font-size:.82rem;font-weight:600;cursor:pointer;background:transparent;color:var(--white);border:none;font-family:'Manrope',sans-serif;opacity:.4;transition:.2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.day-tab.active{opacity:1;color:var(--yellow);border-bottom-color:var(--yellow)}
+.schedule-list{display:flex;flex-direction:column;gap:1px;background:#ffffff0a}
+.schedule-item{display:grid;grid-template-columns:100px 1fr auto;align-items:center;background:#0f0f18;padding:1.2rem 2rem;gap:2rem;transition:.2s}
+.schedule-item:hover{background:#ffffff05}
+.time{font-size:.78rem;color:var(--yellow);font-weight:600;font-variant-numeric:tabular-nums}
+.talk-title{font-size:.9rem;font-weight:600}
+.talk-speaker{font-size:.78rem;opacity:.5;margin-top:.2rem}
+.talk-type{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem;background:#f5c51822;color:var(--yellow);font-weight:600}
+.venue{padding:8rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.venue-text h2{font-family:'Anton',sans-serif;font-size:5rem;line-height:.9;margin-bottom:2rem}
+.venue-text p{opacity:.6;line-height:1.8;margin-bottom:1.5rem}
+.venue-details{list-style:none;margin-top:2rem}
+.venue-details li{display:flex;gap:1rem;padding:.6rem 0;border-bottom:1px solid #ffffff0f;font-size:.85rem;opacity:.7}
+.venue-map{background:linear-gradient(135deg,#1a1a2e,#0f0f18);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:8rem;border:1px solid #ffffff11}
+.tickets{padding:8rem 3rem;text-align:center;position:relative;overflow:hidden}
+.tickets::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,#f5c51811,transparent 60%)}
+.tickets h2{font-family:'Anton',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:.9;margin-bottom:1.5rem;position:relative;z-index:1}
+.tickets p{opacity:.6;font-size:1rem;margin-bottom:3rem;position:relative;z-index:1}
+.ticket-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto 3rem;gap:1.5rem;position:relative;z-index:1}
+.ticket-card{border:1px solid #ffffff15;padding:2rem;text-align:left;transition:.3s}
+.ticket-card:hover{border-color:var(--yellow)}
+.ticket-card.featured{border-color:var(--yellow);background:#f5c51811}
+.ticket-type{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:.5rem}
+.ticket-price{font-family:'Anton',sans-serif;font-size:3.5rem;color:var(--white);margin-bottom:1rem}
+.ticket-features{list-style:none;margin-bottom:2rem}
+.ticket-features li{font-size:.82rem;padding:.3rem 0;opacity:.7;display:flex;gap:.5rem}
+.ticket-features li::before{content:'✓';color:var(--yellow)}
+footer{padding:2rem 3rem;border-top:1px solid #ffffff0f;display:flex;justify-content:space-between;font-size:.78rem;opacity:.4}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">SUMMIT</div>
+  <ul>
+    <li><a href="#">Speakers</a></li>
+    <li><a href="#">Schedule</a></li>
+    <li><a href="#">Venue</a></li>
+    <li><a href="#">Sponsors</a></li>
+  </ul>
+  <button class="tickets-btn">Get Tickets</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="glow"></div>
+  <div class="hero-content">
+    <div class="hero-dates">September 15 – 17, 2025</div>
+    <h1>SUM<span class="outline">MIT</span></h1>
+    <div class="hero-sub">The World's Premier Design & Technology Conference</div>
+    <div class="hero-city">New York City</div>
+    <div class="hero-btns">
+      <button class="btn btn-yellow">Get Your Ticket →</button>
+      <button class="btn btn-outline">View Speakers</button>
+    </div>
+  </div>
+</section>
+
+<div class="countdown">
+  <div class="count-box"><div class="count-num" id="days">122</div><div class="count-label">Days</div></div>
+  <div class="count-box"><div class="count-num" id="hours">14</div><div class="count-label">Hours</div></div>
+  <div class="count-box"><div class="count-num" id="mins">32</div><div class="count-label">Minutes</div></div>
+  <div class="count-box"><div class="count-num" id="secs">08</div><div class="count-label">Seconds</div></div>
+</div>
+
+<section class="speakers">
+  <div class="section-header">
+    <small>Featured Speakers</small>
+    <h2>World-Class<br>Thinkers</h2>
+  </div>
+  <div class="speakers-grid">
+    <div class="speaker-card"><div class="speaker-avatar">👩‍💻</div><h3>Sarah Chen</h3><p>Design Director</p><div class="speaker-company">Google</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">👨‍🎨</div><h3>Marcus Bell</h3><p>Co-Founder</p><div class="speaker-company">Figma</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">👩‍🚀</div><h3>Aisha Okonjo</h3><p>Head of AI</p><div class="speaker-company">OpenAI</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">🧑‍💼</div><h3>David Park</h3><p>CEO</p><div class="speaker-company">Vercel</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">👩‍🔬</div><h3>Elena Ross</h3><p>Research Lead</p><div class="speaker-company">MIT Media Lab</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">👨‍🏫</div><h3>James Liu</h3><p>Principal</p><div class="speaker-company">IDEO</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">👩‍🎤</div><h3>Nadia Storm</h3><p>Creative Dir.</p><div class="speaker-company">Netflix</div></div>
+    <div class="speaker-card"><div class="speaker-avatar">🧑‍💻</div><h3>Alex Voss</h3><p>Founder</p><div class="speaker-company">Linear</div></div>
+  </div>
+</section>
+
+<section class="schedule">
+  <h2>Schedule</h2>
+  <div class="day-tabs">
+    <button class="day-tab active">Day 1 — Sep 15</button>
+    <button class="day-tab">Day 2 — Sep 16</button>
+    <button class="day-tab">Day 3 — Sep 17</button>
+  </div>
+  <div class="schedule-list">
+    <div class="schedule-item"><div class="time">9:00 AM</div><div><div class="talk-title">Opening Keynote: The Next Decade of Design</div><div class="talk-speaker">Sarah Chen · Google</div></div><div class="talk-type">Keynote</div></div>
+    <div class="schedule-item"><div class="time">10:30 AM</div><div><div class="talk-title">Building at the Speed of Thought</div><div class="talk-speaker">Alex Voss · Linear</div></div><div class="talk-type">Talk</div></div>
+    <div class="schedule-item"><div class="time">12:00 PM</div><div><div class="talk-title">Networking Lunch</div><div class="talk-speaker">Main Hall</div></div><div class="talk-type">Break</div></div>
+    <div class="schedule-item"><div class="time">2:00 PM</div><div><div class="talk-title">AI, Creativity & What Comes Next</div><div class="talk-speaker">Aisha Okonjo · OpenAI</div></div><div class="talk-type">Panel</div></div>
+    <div class="schedule-item"><div class="time">4:00 PM</div><div><div class="talk-title">Workshop: Design Systems at Scale</div><div class="talk-speaker">Marcus Bell · Figma</div></div><div class="talk-type">Workshop</div></div>
+  </div>
+</section>
+
+<section class="tickets">
+  <h2>JOIN THE<br>MOVEMENT</h2>
+  <p>3,000 attendees. 60 speakers. 3 unforgettable days.</p>
+  <div class="ticket-grid">
+    <div class="ticket-card"><div class="ticket-type">General</div><div class="ticket-price">$499</div><ul class="ticket-features"><li>All main stage talks</li><li>Networking events</li><li>Lunch included</li></ul><button class="btn btn-outline" style="width:100%">Buy Ticket</button></div>
+    <div class="ticket-card featured"><div class="ticket-type">VIP Pass</div><div class="ticket-price">$999</div><ul class="ticket-features"><li>All General perks</li><li>Speaker dinner access</li><li>Workshop priority</li><li>Recording access</li></ul><button class="btn btn-yellow" style="width:100%">Buy VIP →</button></div>
+    <div class="ticket-card"><div class="ticket-type">Team (5+)</div><div class="ticket-price">$399</div><ul class="ticket-features"><li>Per person discount</li><li>Shared booth</li><li>Priority registration</li></ul><button class="btn btn-outline" style="width:100%">Contact Us</button></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Summit Conference</span>
+  <span>hello@summitconf.io</span>
+  <span>Twitter · LinkedIn · Instagram</span>
+</footer>
+
+<script>
+document.querySelectorAll('.day-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+function updateCountdown(){
+  const target=new Date('2025-09-15T09:00:00');
+  const now=new Date();
+  const diff=target-now;
+  if(diff<=0)return;
+  document.getElementById('days').textContent=Math.floor(diff/86400000);
+  document.getElementById('hours').textContent=Math.floor((diff%86400000)/3600000);
+  document.getElementById('mins').textContent=Math.floor((diff%3600000)/60000);
+  document.getElementById('secs').textContent=Math.floor((diff%60000)/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>

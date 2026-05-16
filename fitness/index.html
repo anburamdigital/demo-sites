@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Premium Fitness Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0c0c0c;--white:#f5f5f5;--orange:#ff5722;--dark-gray:#1a1a1a;--mid:#888}
+body{background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif}
+nav{padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;position:fixed;width:100%;z-index:100;background:linear-gradient(var(--bg),transparent)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:900;letter-spacing:.15em;color:var(--orange)}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav a{text-decoration:none;color:var(--white);font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;opacity:.7;transition:.2s}
+nav a:hover{opacity:1;color:var(--orange)}
+.join-btn{background:var(--orange);color:#fff;padding:.6rem 1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:.2s}
+.join-btn:hover{background:#e64a19}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 3rem}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 50%,transparent);z-index:1}
+.hero-img-bg{position:absolute;right:0;top:0;bottom:0;width:60%;background:linear-gradient(135deg,#2a1510,#1a0a05);display:flex;align-items:center;justify-content:center;font-size:15rem;color:var(--orange);opacity:.1}
+.hero-content{position:relative;z-index:2;max-width:600px}
+.hero-tag{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--orange);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--orange)}
+h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(5rem,12vw,10rem);line-height:.85;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:2rem}
+h1 .outline{-webkit-text-stroke:2px var(--orange);color:transparent}
+.hero p{font-size:1rem;line-height:1.7;opacity:.65;max-width:400px;margin-bottom:2.5rem}
+.hero-cta{display:flex;gap:1rem;align-items:center}
+.btn-orange{background:var(--orange);color:#fff;padding:1rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:.2s}
+.btn-orange:hover{background:#e64a19;transform:translateY(-2px)}
+.btn-ghost{color:var(--white);font-size:.85rem;opacity:.6;cursor:pointer;text-decoration:none;transition:.2s;background:transparent;border:none;font-family:'Barlow',sans-serif;letter-spacing:.05em}
+.btn-ghost:hover{opacity:1;color:var(--orange)}
+.ticker{background:var(--orange);padding:.6rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-block;animation:ticker 20s linear infinite}
+.ticker-inner span{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 2rem}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.classes{padding:7rem 3rem}
+.section-label{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem}
+.classes h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:900;text-transform:uppercase;margin-bottom:3rem;line-height:.9}
+.classes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#333}
+.class-card{background:var(--bg);padding:2.5rem 2rem;transition:.3s;cursor:pointer;position:relative;overflow:hidden}
+.class-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:var(--orange);transition:.3s}
+.class-card:hover::after{height:3px}
+.class-card:hover{background:var(--dark-gray)}
+.class-icon{font-size:2.5rem;margin-bottom:1.5rem;display:block}
+.class-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.class-card p{font-size:.82rem;color:var(--mid);line-height:1.6;margin-bottom:1.2rem}
+.class-meta{display:flex;gap:1rem;font-size:.72rem;color:var(--orange);font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.schedule{padding:7rem 3rem;background:var(--dark-gray)}
+.schedule h2{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;text-transform:uppercase;margin-bottom:2rem}
+.schedule-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:#333;margin-bottom:2rem}
+.day-col{background:var(--dark-gray)}
+.day-header{background:var(--bg);padding:.8rem;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #333}
+.day-header.today{color:var(--orange)}
+.class-slot{padding:.8rem;border-bottom:1px solid #33333388;font-size:.75rem;min-height:70px;cursor:pointer;transition:.2s}
+.class-slot:hover{background:#333}
+.class-slot .time{color:var(--orange);font-weight:600;margin-bottom:.2rem;font-size:.7rem}
+.class-slot .name{font-weight:600;font-size:.78rem}
+.class-slot .instructor{color:var(--mid);font-size:.68rem}
+.class-slot.full{opacity:.4}
+.class-slot.full .name::after{content:' · Full';color:#ff4444}
+.trainers{padding:7rem 3rem}
+.trainers h2{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;text-transform:uppercase;margin-bottom:3rem}
+.trainers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#333}
+.trainer-card{background:var(--bg);padding:2rem 1.5rem;transition:.3s}
+.trainer-card:hover{background:var(--dark-gray)}
+.trainer-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#ff572244,#1a1a1a);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:1.2rem;border:1px solid #ff572244}
+.trainer-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;text-transform:uppercase;margin-bottom:.2rem}
+.trainer-card p{font-size:.78rem;color:var(--orange);margin-bottom:.4rem;font-weight:500}
+.trainer-card small{font-size:.72rem;color:var(--mid)}
+.pricing{padding:7rem 3rem;background:var(--dark-gray)}
+.pricing h2{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;text-transform:uppercase;margin-bottom:3rem;text-align:center}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:900px;margin:0 auto}
+.plan{background:var(--bg);padding:2.5rem;position:relative}
+.plan.featured{background:var(--orange)}
+.plan-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;opacity:.7}
+.plan-price{font-family:'Barlow Condensed',sans-serif;font-size:4rem;font-weight:900;line-height:1;margin-bottom:1.5rem}
+.plan-price span{font-size:1.2rem;font-weight:400;opacity:.6}
+.plan ul{list-style:none;margin-bottom:2rem}
+.plan ul li{padding:.4rem 0;font-size:.85rem;opacity:.8;border-bottom:1px solid #ffffff15;display:flex;gap:.5rem}
+.plan ul li::before{content:'→';color:currentColor;opacity:.5}
+.plan.featured ul li::before{opacity:.8}
+.plan-btn{width:100%;padding:.9rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border:2px solid currentColor;transition:.2s;background:transparent;color:var(--white)}
+.plan-btn:hover{background:var(--white);color:var(--bg)}
+.plan.featured .plan-btn{border-color:var(--bg);color:var(--bg);background:transparent}
+.plan.featured .plan-btn:hover{background:var(--bg);color:var(--white)}
+footer{padding:2rem 3rem;border-top:1px solid #333;display:flex;justify-content:space-between;font-size:.78rem;color:var(--mid)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">FORGE</div>
+  <ul>
+    <li><a href="#">Classes</a></li>
+    <li><a href="#">Schedule</a></li>
+    <li><a href="#">Trainers</a></li>
+    <li><a href="#">Pricing</a></li>
+  </ul>
+  <button class="join-btn">Join Now</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img-bg">💪</div>
+  <div class="hero-content">
+    <div class="hero-tag">Premium Fitness Studio</div>
+    <h1>FORGE<br>YOUR<br><span class="outline">BEST</span></h1>
+    <p>Elite training programs, world-class coaches, and a community that pushes you beyond your limits.</p>
+    <div class="hero-cta">
+      <button class="btn-orange">Start Free Trial</button>
+      <button class="btn-ghost">Watch Our Story →</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>💪 Strength</span><span>🏃 HIIT</span><span>🧘 Recovery</span><span>🥊 Boxing</span><span>🚴 Cycling</span><span>🏋️ Olympic Lifting</span><span>🤸 Mobility</span><span>🔥 CrossFit</span>
+    <span>💪 Strength</span><span>🏃 HIIT</span><span>🧘 Recovery</span><span>🥊 Boxing</span><span>🚴 Cycling</span><span>🏋️ Olympic Lifting</span><span>🤸 Mobility</span><span>🔥 CrossFit</span>
+  </div>
+</div>
+
+<section class="classes">
+  <div class="section-label">What We Offer</div>
+  <h2>Classes Built<br>For Results</h2>
+  <div class="classes-grid">
+    <div class="class-card"><span class="class-icon">🔥</span><h3>HIIT Blast</h3><p>High-intensity intervals that torch calories and build endurance. 45 minutes of pure fire.</p><div class="class-meta"><span>45 min</span><span>All Levels</span><span>12/class</span></div></div>
+    <div class="class-card"><span class="class-icon">🏋️</span><h3>Power Lifting</h3><p>Build raw strength with coach-guided barbell training. Technique first, weight second.</p><div class="class-meta"><span>60 min</span><span>Intermediate</span><span>8/class</span></div></div>
+    <div class="class-card"><span class="class-icon">🥊</span><h3>Box & Burn</h3><p>Combine boxing fundamentals with functional conditioning. Stress relief + results.</p><div class="class-meta"><span>50 min</span><span>All Levels</span><span>15/class</span></div></div>
+    <div class="class-card"><span class="class-icon">🚴</span><h3>Ride</h3><p>High-energy cycling sessions synced to curated playlists. Zero to 100 in 45 minutes.</p><div class="class-meta"><span>45 min</span><span>All Levels</span><span>20/class</span></div></div>
+    <div class="class-card"><span class="class-icon">🧘</span><h3>Recovery Flow</h3><p>Yoga and mobility work designed specifically for athletes. Train harder by recovering smarter.</p><div class="class-meta"><span>60 min</span><span>All Levels</span><span>20/class</span></div></div>
+    <div class="class-card"><span class="class-icon">🏃</span><h3>Athletic Training</h3><p>Sport-specific conditioning to improve speed, power, and agility on the field.</p><div class="class-meta"><span>75 min</span><span>Advanced</span><span>10/class</span></div></div>
+  </div>
+</section>
+
+<section class="schedule">
+  <h2>This Week's Schedule</h2>
+  <div class="schedule-grid">
+    <div class="day-col"><div class="day-header">Mon</div><div class="class-slot"><div class="time">6:00 AM</div><div class="name">HIIT Blast</div><div class="instructor">Coach Maya</div></div><div class="class-slot full"><div class="time">12:00 PM</div><div class="name">Power Lift</div><div class="instructor">Coach Jake</div></div><div class="class-slot"><div class="time">6:30 PM</div><div class="name">Box & Burn</div><div class="instructor">Coach Sam</div></div></div>
+    <div class="day-col"><div class="day-header today">Tue ★</div><div class="class-slot"><div class="time">7:00 AM</div><div class="name">Ride</div><div class="instructor">Coach Alex</div></div><div class="class-slot"><div class="time">5:30 PM</div><div class="name">HIIT Blast</div><div class="instructor">Coach Maya</div></div><div class="class-slot"><div class="time">7:00 PM</div><div class="name">Recovery</div><div class="instructor">Coach Zen</div></div></div>
+    <div class="day-col"><div class="day-header">Wed</div><div class="class-slot"><div class="time">6:00 AM</div><div class="name">Power Lift</div><div class="instructor">Coach Jake</div></div><div class="class-slot"><div class="time">12:00 PM</div><div class="name">Ride</div><div class="instructor">Coach Alex</div></div><div class="class-slot full"><div class="time">7:30 PM</div><div class="name">Athletic</div><div class="instructor">Coach Pro</div></div></div>
+    <div class="day-col"><div class="day-header">Thu</div><div class="class-slot"><div class="time">7:00 AM</div><div class="name">Box & Burn</div><div class="instructor">Coach Sam</div></div><div class="class-slot"><div class="time">6:00 PM</div><div class="name">HIIT Blast</div><div class="instructor">Coach Maya</div></div></div>
+    <div class="day-col"><div class="day-header">Fri</div><div class="class-slot"><div class="time">6:00 AM</div><div class="name">Power Lift</div><div class="instructor">Coach Jake</div></div><div class="class-slot"><div class="time">12:00 PM</div><div class="name">Ride</div><div class="instructor">Coach Alex</div></div><div class="class-slot"><div class="time">5:30 PM</div><div class="name">Box & Burn</div><div class="instructor">Coach Sam</div></div></div>
+    <div class="day-col"><div class="day-header">Sat</div><div class="class-slot"><div class="time">8:00 AM</div><div class="name">Athletic</div><div class="instructor">Coach Pro</div></div><div class="class-slot"><div class="time">10:00 AM</div><div class="name">Recovery</div><div class="instructor">Coach Zen</div></div></div>
+    <div class="day-col"><div class="day-header">Sun</div><div class="class-slot"><div class="time">9:00 AM</div><div class="name">Community WOD</div><div class="instructor">All Coaches</div></div><div class="class-slot"><div class="time">11:00 AM</div><div class="name">Recovery</div><div class="instructor">Coach Zen</div></div></div>
+  </div>
+  <button class="btn-orange">Book a Class →</button>
+</section>
+
+<section class="trainers">
+  <h2>Elite Trainers</h2>
+  <div class="trainers-grid">
+    <div class="trainer-card"><div class="trainer-avatar">💪</div><h3>Maya Torres</h3><p>HIIT Specialist</p><small>NASM CPT · 8 Years</small></div>
+    <div class="trainer-card"><div class="trainer-avatar">🏋️</div><h3>Jake Mercer</h3><p>Strength Coach</p><small>CSCS · Olympic Coach</small></div>
+    <div class="trainer-card"><div class="trainer-avatar">🥊</div><h3>Sam Knox</h3><p>Boxing Coach</p><small>Pro Fighter · 12 Years</small></div>
+    <div class="trainer-card"><div class="trainer-avatar">🧘</div><h3>Zen Williams</h3><p>Recovery Coach</p><small>RYT-500 · Mobility Expert</small></div>
+  </div>
+</section>
+
+<section class="pricing">
+  <h2>Membership Plans</h2>
+  <div class="pricing-grid">
+    <div class="plan"><div class="plan-name">Starter</div><div class="plan-price">$49<span>/mo</span></div><ul><li>4 Classes/month</li><li>App access</li><li>Locker room</li></ul><button class="plan-btn">Get Started</button></div>
+    <div class="plan featured"><div class="plan-name">Elite</div><div class="plan-price">$99<span>/mo</span></div><ul><li>Unlimited Classes</li><li>1-on-1 coaching</li><li>Nutrition guidance</li><li>Recovery sessions</li></ul><button class="plan-btn">Join Elite</button></div>
+    <div class="plan"><div class="plan-name">Team</div><div class="plan-price">$199<span>/mo</span></div><ul><li>Up to 3 members</li><li>All Elite perks</li><li>Corporate billing</li><li>Dedicated coach</li></ul><button class="plan-btn">Get Started</button></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 FORGE Fitness Studio</span>
+  <span>123 Iron Street · Downtown · Open 5AM–11PM Daily</span>
+  <span>Instagram · Facebook · +1 (555) 987-6543</span>
+</footer>
+</body>
+</html>

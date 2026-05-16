@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — Creative Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#0d0d0d;--cream:#f5f0e8;--rust:#c84b2f;--gold:#d4a843}
+body{background:var(--cream);color:var(--ink);font-family:'DM Mono',monospace;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;z-index:100;mix-blend-mode:multiply}
+nav .logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{text-decoration:none;color:var(--ink);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;transition:.3s}
+nav a:hover{color:var(--rust)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3rem}
+.hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7rem);line-height:.95;margin-bottom:2rem}
+.hero-text h1 em{color:var(--rust);font-style:italic}
+.hero-text p{font-size:.9rem;line-height:1.8;max-width:380px;opacity:.7;margin-bottom:2.5rem}
+.btn{display:inline-block;padding:.9rem 2.5rem;background:var(--ink);color:var(--cream);text-decoration:none;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--rust)}
+.hero-image{position:relative;height:80vh;overflow:hidden}
+.hero-image .img-wrap{width:100%;height:100%;background:linear-gradient(135deg,#c84b2f22,#d4a84322);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:8rem;color:var(--rust);opacity:.3}
+.floating-tag{position:absolute;background:var(--ink);color:var(--cream);padding:.5rem 1rem;font-size:.7rem;letter-spacing:.1em;animation:float 3s ease-in-out infinite}
+.floating-tag:nth-child(1){top:20%;right:10%;animation-delay:0s}
+.floating-tag:nth-child(2){bottom:30%;left:5%;animation-delay:1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.work{padding:8rem 3rem}
+.work h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);margin-bottom:4rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink)}
+.card{background:var(--cream);padding:3rem 2rem;transition:.3s;cursor:pointer}
+.card:hover{background:var(--rust);color:var(--cream)}
+.card .num{font-size:.75rem;opacity:.4;margin-bottom:1rem}
+.card h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.5rem}
+.card p{font-size:.8rem;opacity:.7;line-height:1.6}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:6rem;padding:8rem 3rem;background:var(--ink);color:var(--cream)}
+.about h2{font-family:'Playfair Display',serif;font-size:3rem;line-height:1.1;margin-bottom:2rem}
+.about p{font-size:.9rem;line-height:1.8;opacity:.7;margin-bottom:1.5rem}
+.skills-list{margin-top:3rem}
+.skill-item{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid #ffffff22;font-size:.8rem}
+.skill-bar{height:2px;background:var(--rust);margin-top:.3rem;transition:width .5s}
+footer{padding:3rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #0d0d0d22;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Alex Rivera</div>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Creative<br><em>Developer</em><br>& Designer</h1>
+    <p>I craft digital experiences that live at the intersection of art and technology. 7 years of turning ideas into reality.</p>
+    <a href="#work" class="btn">View My Work</a>
+  </div>
+  <div class="hero-image">
+    <div class="img-wrap">AR</div>
+    <div class="floating-tag">React / Node.js</div>
+    <div class="floating-tag">UI / UX Design</div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2>Selected<br>Projects</h2>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Fintech Dashboard</h3><p>Real-time analytics platform for investment tracking</p></div>
+    <div class="card"><div class="num">02</div><h3>E-Commerce Redesign</h3><p>150% conversion increase for fashion brand</p></div>
+    <div class="card"><div class="num">03</div><h3>Mobile Banking App</h3><p>iOS/Android app with 2M+ downloads</p></div>
+    <div class="card"><div class="num">04</div><h3>Brand Identity System</h3><p>Complete visual language for tech startup</p></div>
+    <div class="card"><div class="num">05</div><h3>Interactive Portfolio</h3><p>Award-winning WebGL experience</p></div>
+    <div class="card"><div class="num">06</div><h3>SaaS Platform</h3><p>B2B tool serving 50K+ monthly users</p></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <h2>Crafting experiences since 2017</h2>
+    <p>Based in San Francisco, I partner with startups and established brands to build products people love. My approach blends strategic thinking with meticulous craft.</p>
+    <p>Currently open to full-time roles and select freelance projects.</p>
+    <a href="#contact" class="btn" style="background:var(--cream);color:var(--ink)">Get In Touch</a>
+  </div>
+  <div>
+    <div class="skills-list">
+      <div class="skill-item"><span>React / Next.js</span><span>95%</span></div>
+      <div class="skill-item"><span>Node.js / APIs</span><span>90%</span></div>
+      <div class="skill-item"><span>UI/UX Design</span><span>88%</span></div>
+      <div class="skill-item"><span>Three.js / WebGL</span><span>75%</span></div>
+      <div class="skill-item"><span>TypeScript</span><span>92%</span></div>
+      <div class="skill-item"><span>Python / ML</span><span>70%</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <span>© 2025 Alex Rivera</span>
+  <span>alex@rivera.dev</span>
+  <span>GitHub · LinkedIn · Dribbble</span>
+</footer>
+</body>
+</html>

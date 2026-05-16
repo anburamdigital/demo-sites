@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOGA — Minimal Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f7f5f2;--dark:#111;--accent:#e63946;--mid:#888}
+body{background:var(--bg);color:var(--dark);font-family:'Outfit',sans-serif}
+nav{position:sticky;top:0;background:var(--bg);padding:1.2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e4de;z-index:100}
+.logo{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{text-decoration:none;color:var(--dark);font-size:.85rem;font-weight:500;letter-spacing:.05em;transition:.2s}
+nav a:hover{color:var(--accent)}
+.cart-btn{position:relative;cursor:pointer;font-size:1.2rem}
+.cart-badge{position:absolute;top:-8px;right:-8px;width:18px;height:18px;background:var(--accent);color:#fff;border-radius:50%;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+.banner{background:var(--dark);color:#fff;text-align:center;padding:.6rem;font-size:.78rem;letter-spacing:.15em}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.hero-left{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.hero-left .tag{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem}
+.hero-left h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:.95;margin-bottom:2rem;letter-spacing:-.03em}
+.hero-left p{font-size:.95rem;color:var(--mid);line-height:1.7;max-width:380px;margin-bottom:2.5rem}
+.btn-row{display:flex;gap:1rem}
+.btn{padding:.9rem 2rem;font-size:.82rem;font-weight:500;cursor:pointer;font-family:'Outfit',sans-serif;letter-spacing:.05em;transition:.2s;border:none}
+.btn-primary{background:var(--dark);color:#fff}
+.btn-primary:hover{background:var(--accent)}
+.btn-outline{background:transparent;color:var(--dark);border:1.5px solid var(--dark)}
+.btn-outline:hover{background:var(--dark);color:#fff}
+.hero-right{background:linear-gradient(135deg,#e8e4de,#d4cfc8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-right .model-placeholder{font-size:10rem;opacity:.15}
+.sale-tag{position:absolute;top:2rem;right:2rem;background:var(--accent);color:#fff;padding:.5rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.1em}
+.products{padding:5rem 2.5rem}
+.products-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.products-header h2{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:700}
+.filters{display:flex;gap:.5rem}
+.filter-btn{padding:.5rem 1.2rem;border:1px solid #ddd;background:transparent;font-size:.78rem;cursor:pointer;font-family:'Outfit',sans-serif;transition:.2s}
+.filter-btn.active,.filter-btn:hover{background:var(--dark);color:#fff;border-color:var(--dark)}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.product-card{cursor:pointer}
+.product-img{height:340px;background:linear-gradient(160deg,#e8e4de,#d0cac0);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1rem;transition:.3s}
+.product-img:hover{transform:scale(1.02)}
+.product-img .badge{position:absolute;top:.8rem;left:.8rem;background:var(--accent);color:#fff;font-size:.65rem;font-weight:700;padding:.3rem .6rem;letter-spacing:.1em}
+.add-cart{position:absolute;bottom:0;left:0;right:0;background:var(--dark);color:#fff;padding:.8rem;font-size:.78rem;font-weight:500;text-align:center;transform:translateY(100%);transition:.3s;font-family:'Outfit',sans-serif;border:none;cursor:pointer;width:100%}
+.product-card:hover .add-cart{transform:translateY(0)}
+.product-name{font-weight:500;font-size:.9rem;margin-bottom:.3rem}
+.product-price{font-size:.85rem;color:var(--mid)}
+.product-price .old{text-decoration:line-through;margin-right:.5rem}
+.product-price .new{color:var(--accent);font-weight:600}
+.promo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:5rem 0}
+.promo-box{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:flex-end}
+.promo-box:first-child{background:var(--dark);color:#fff}
+.promo-box:last-child{background:#e8e4de}
+.promo-box h3{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:700;margin-bottom:1rem}
+.promo-box p{opacity:.6;font-size:.9rem;margin-bottom:2rem}
+.newsletter{background:var(--dark);color:#fff;padding:5rem;text-align:center}
+.newsletter h2{font-family:'Syne',sans-serif;font-size:3rem;margin-bottom:1rem}
+.newsletter p{opacity:.6;margin-bottom:2.5rem}
+.email-form{display:flex;max-width:450px;margin:0 auto}
+.email-form input{flex:1;padding:1rem;border:none;background:#fff;font-family:'Outfit',sans-serif;font-size:.85rem}
+.email-form button{padding:1rem 2rem;background:var(--accent);color:#fff;border:none;font-family:'Outfit',sans-serif;cursor:pointer;font-weight:500}
+footer{padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e8e4de;font-size:.78rem;color:var(--mid)}
+</style>
+</head>
+<body>
+<div class="banner">FREE SHIPPING ON ORDERS OVER $100 · USE CODE: SUMMER25</div>
+<nav>
+  <div class="logo">VOGA</div>
+  <ul>
+    <li><a href="#">Women</a></li>
+    <li><a href="#">Men</a></li>
+    <li><a href="#">Accessories</a></li>
+    <li><a href="#">Sale</a></li>
+  </ul>
+  <div style="display:flex;gap:1.5rem;align-items:center">
+    <span style="font-size:.85rem;cursor:pointer">Search</span>
+    <div class="cart-btn">🛍<div class="cart-badge">3</div></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="tag">New Arrival · Summer 2025</div>
+    <h1>Wear<br>What You<br>Feel</h1>
+    <p>Minimalist fashion for the modern world. Timeless pieces crafted with purpose and precision.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary">Shop Now</button>
+      <button class="btn btn-outline">Lookbook</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="model-placeholder">👗</div>
+    <div class="sale-tag">NEW IN</div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="products-header">
+    <h2>Featured Collection</h2>
+    <div class="filters">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Tops</button>
+      <button class="filter-btn">Bottoms</button>
+      <button class="filter-btn">Outerwear</button>
+    </div>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-img">👚<div class="badge">NEW</div><button class="add-cart">+ Add to Cart</button></div>
+      <div class="product-name">Linen Oversized Shirt</div>
+      <div class="product-price">$89</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">👖<div class="badge">SALE</div><button class="add-cart">+ Add to Cart</button></div>
+      <div class="product-name">Wide Leg Trousers</div>
+      <div class="product-price"><span class="old">$120</span><span class="new">$84</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🧥<button class="add-cart">+ Add to Cart</button></div>
+      <div class="product-name">Structured Blazer</div>
+      <div class="product-price">$189</div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">👒<div class="badge">HOT</div><button class="add-cart">+ Add to Cart</button></div>
+      <div class="product-name">Woven Sun Hat</div>
+      <div class="product-price">$49</div>
+    </div>
+  </div>
+</section>
+
+<div class="promo">
+  <div class="promo-box">
+    <h3>Up to 40% Off Summer Styles</h3>
+    <p>Shop our curated sale collection before it's gone.</p>
+    <button class="btn" style="background:var(--accent);color:#fff;align-self:flex-start">Shop Sale</button>
+  </div>
+  <div class="promo-box">
+    <h3>Sustainable Craftsmanship</h3>
+    <p>Every piece made with certified organic materials.</p>
+    <button class="btn btn-outline" style="align-self:flex-start">Our Story</button>
+  </div>
+</div>
+
+<section class="newsletter">
+  <h2>Join the Inner Circle</h2>
+  <p>Be first to know about new collections, exclusive events and private sales.</p>
+  <div class="email-form">
+    <input type="email" placeholder="Enter your email address">
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 VOGA. All rights reserved.</span>
+  <span>Size Guide · Returns · Sustainability · Contact</span>
+  <span>Instagram · Pinterest · TikTok</span>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

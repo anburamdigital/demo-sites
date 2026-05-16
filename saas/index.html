@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syncly — Team Productivity Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fafafa;--dark:#0f0f23;--blue:#4f46e5;--light-blue:#eef2ff;--mid:#64748b;--border:#e2e8f0}
+body{background:var(--bg);color:var(--dark);font-family:'Plus Jakarta Sans',sans-serif}
+nav{padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{font-weight:800;font-size:1.3rem;color:var(--blue)}
+.logo span{color:var(--dark)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{text-decoration:none;color:var(--mid);font-size:.875rem;font-weight:500;transition:.2s}
+nav a:hover{color:var(--dark)}
+.nav-right{display:flex;gap:1rem;align-items:center}
+.btn-sm{padding:.5rem 1.2rem;font-size:.82rem;font-weight:600;cursor:pointer;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;border:none}
+.btn-ghost{background:transparent;color:var(--dark)}
+.btn-ghost:hover{background:var(--light-blue);color:var(--blue)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:#4338ca}
+.hero{padding:6rem 2rem 4rem;text-align:center;max-width:900px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--light-blue);color:var(--blue);padding:.4rem 1rem;border-radius:100px;font-size:.78rem;font-weight:600;margin-bottom:2rem}
+.badge-new{background:var(--blue);color:#fff;padding:.15rem .5rem;border-radius:100px;font-size:.65rem}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem;letter-spacing:-.03em}
+.hero h1 .grad{background:linear-gradient(135deg,var(--blue),#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.1rem;color:var(--mid);line-height:1.7;max-width:580px;margin:0 auto 2.5rem}
+.hero-btns{display:flex;justify-content:center;gap:1rem;margin-bottom:1rem}
+.btn-lg{padding:.9rem 2rem;font-size:.9rem;font-weight:700;cursor:pointer;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;transition:.2s;border:none}
+.btn-lg-primary{background:var(--blue);color:#fff;box-shadow:0 4px 15px #4f46e544}
+.btn-lg-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px #4f46e566}
+.btn-lg-outline{background:#fff;color:var(--dark);border:1.5px solid var(--border)}
+.btn-lg-outline:hover{border-color:var(--blue);color:var(--blue)}
+.hero-sub{font-size:.8rem;color:var(--mid)}
+.hero-sub span{color:var(--dark);font-weight:600}
+.dashboard-preview{max-width:1100px;margin:3rem auto 0;padding:0 2rem}
+.dashboard-frame{background:#fff;border-radius:16px;border:1px solid var(--border);box-shadow:0 25px 80px #0f0f2311;overflow:hidden}
+.frame-bar{background:#f8fafc;padding:.8rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
+.dot-row{display:flex;gap:.4rem}
+.dot-r{width:10px;height:10px;border-radius:50%}
+.frame-content{padding:2rem;display:grid;grid-template-columns:200px 1fr;gap:1.5rem;min-height:360px}
+.sidebar{border-right:1px solid var(--border);padding-right:1.5rem}
+.sidebar-item{padding:.6rem .8rem;border-radius:8px;font-size:.82rem;font-weight:500;margin-bottom:.3rem;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.6rem}
+.sidebar-item.active{background:var(--light-blue);color:var(--blue)}
+.sidebar-item:hover:not(.active){background:#f8fafc}
+.main-area{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.stat-card{background:var(--light-blue);border-radius:10px;padding:1.2rem}
+.stat-card h4{font-size:.75rem;color:var(--mid);font-weight:500;margin-bottom:.5rem}
+.stat-card .value{font-size:1.8rem;font-weight:800;color:var(--dark)}
+.stat-card .change{font-size:.72rem;color:#22c55e;font-weight:600;margin-top:.2rem}
+.chart-area{grid-column:1/-1;background:var(--bg);border-radius:10px;padding:1.2rem;border:1px solid var(--border)}
+.chart-bar-row{display:flex;gap:.5rem;align-items:flex-end;height:80px;margin-top:.5rem}
+.bar{flex:1;background:linear-gradient(180deg,var(--blue),#7c3aed);border-radius:4px 4px 0 0;opacity:.7;transition:.3s}
+.bar:hover{opacity:1}
+.logos{padding:4rem 2rem;text-align:center;border-top:1px solid var(--border);background:#fff}
+.logos p{font-size:.8rem;color:var(--mid);margin-bottom:2rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.logo-row{display:flex;justify-content:center;align-items:center;gap:4rem;flex-wrap:wrap;opacity:.35;font-weight:800;font-size:1.1rem;letter-spacing:.05em}
+.features{padding:6rem 2rem;max-width:1100px;margin:0 auto}
+.features-header{text-align:center;margin-bottom:4rem}
+.features-header h2{font-size:2.8rem;font-weight:800;margin-bottom:1rem;letter-spacing:-.03em}
+.features-header p{color:var(--mid);font-size:1rem}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.feature{background:#fff;border:1px solid var(--border);border-radius:16px;padding:2rem;transition:.3s}
+.feature:hover{border-color:var(--blue);box-shadow:0 8px 30px #4f46e511;transform:translateY(-4px)}
+.feature-icon{width:48px;height:48px;background:var(--light-blue);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.2rem}
+.feature h3{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.feature p{font-size:.85rem;color:var(--mid);line-height:1.65}
+.pricing{padding:6rem 2rem;background:var(--dark);color:#fff;text-align:center}
+.pricing h2{font-size:2.8rem;font-weight:800;margin-bottom:1rem;letter-spacing:-.03em}
+.pricing p{color:#94a3b8;margin-bottom:3rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto;gap:1.5rem}
+.plan{background:#ffffff0d;border:1px solid #ffffff15;border-radius:16px;padding:2rem}
+.plan.popular{background:var(--blue);border-color:var(--blue)}
+.plan-tag{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:.5rem}
+.plan.popular .plan-tag{color:#fff;opacity:.7}
+.plan-name{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.plan-price{font-size:3rem;font-weight:800;margin:1rem 0;line-height:1}
+.plan-price span{font-size:1rem;font-weight:400;opacity:.6}
+.plan ul{list-style:none;margin:1.5rem 0;text-align:left}
+.plan ul li{padding:.4rem 0;font-size:.85rem;opacity:.8;display:flex;gap:.5rem}
+.plan ul li::before{content:'✓';color:var(--neon,#00ff88);font-weight:700}
+.plan.popular ul li::before{color:#fff}
+.plan-btn{width:100%;padding:.9rem;border-radius:8px;border:none;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;cursor:pointer;font-size:.85rem;transition:.2s}
+.plan-btn-outline{background:transparent;color:#fff;border:1px solid #ffffff33}
+.plan-btn-outline:hover{background:#ffffff22}
+.plan-btn-filled{background:#fff;color:var(--blue)}
+footer{padding:3rem 2rem;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:.82rem;color:var(--mid)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Sync<span>ly</span></div>
+  <ul>
+    <li><a href="#">Product</a></li>
+    <li><a href="#">Features</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Enterprise</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-sm btn-ghost">Sign In</button>
+    <button class="btn-sm btn-primary">Get Started Free</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge"><span class="badge-new">NEW</span> Introducing AI Summaries ✨</div>
+  <h1>Your Team's Work,<br><span class="grad">Finally In Sync</span></h1>
+  <p>Syncly brings tasks, docs, and conversations into one beautiful workspace so your team can focus on what actually matters.</p>
+  <div class="hero-btns">
+    <button class="btn-lg btn-lg-primary">Start for Free — No Credit Card</button>
+    <button class="btn-lg btn-lg-outline">Watch Demo</button>
+  </div>
+  <div class="hero-sub">Trusted by <span>15,000+</span> teams worldwide · <span>Free</span> up to 10 users</div>
+</section>
+
+<div class="dashboard-preview">
+  <div class="dashboard-frame">
+    <div class="frame-bar">
+      <div class="dot-row">
+        <div class="dot-r" style="background:#ff5f57"></div>
+        <div class="dot-r" style="background:#febc2e"></div>
+        <div class="dot-r" style="background:#28c840"></div>
+      </div>
+      <span style="font-size:.78rem;color:#94a3b8;margin-left:1rem">app.syncly.io/dashboard</span>
+    </div>
+    <div class="frame-content">
+      <div class="sidebar">
+        <div style="font-size:.7rem;font-weight:700;color:var(--mid);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem">Workspace</div>
+        <div class="sidebar-item active">📊 Dashboard</div>
+        <div class="sidebar-item">✅ My Tasks</div>
+        <div class="sidebar-item">📁 Projects</div>
+        <div class="sidebar-item">💬 Messages</div>
+        <div class="sidebar-item">📄 Docs</div>
+        <div class="sidebar-item">⚙️ Settings</div>
+      </div>
+      <div class="main-area">
+        <div class="stat-card"><h4>Tasks Done</h4><div class="value">248</div><div class="change">↑ 12% this week</div></div>
+        <div class="stat-card"><h4>Team Members</h4><div class="value">24</div><div class="change">↑ 3 new this month</div></div>
+        <div class="stat-card"><h4>Projects Active</h4><div class="value">7</div><div class="change">2 due this week</div></div>
+        <div class="chart-area">
+          <div style="font-size:.8rem;font-weight:600;margin-bottom:.5rem">Team Productivity — Last 7 Days</div>
+          <div class="chart-bar-row">
+            <div class="bar" style="height:45%"></div>
+            <div class="bar" style="height:65%"></div>
+            <div class="bar" style="height:50%"></div>
+            <div class="bar" style="height:80%"></div>
+            <div class="bar" style="height:95%"></div>
+            <div class="bar" style="height:70%"></div>
+            <div class="bar" style="height:88%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="logos">
+  <p>Trusted by teams at</p>
+  <div class="logo-row">
+    <span>Stripe</span><span>Notion</span><span>Figma</span><span>Linear</span><span>Vercel</span><span>Shopify</span>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-header">
+    <h2>Everything Your Team Needs</h2>
+    <p>Stop switching between apps. Syncly brings it all together.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature"><div class="feature-icon">🎯</div><h3>Smart Task Management</h3><p>Create, assign, and track tasks with powerful filtering, priorities, and deadlines.</p></div>
+    <div class="feature"><div class="feature-icon">🤖</div><h3>AI Summaries</h3><p>Get instant summaries of long threads and auto-generated action items from meetings.</p></div>
+    <div class="feature"><div class="feature-icon">📊</div><h3>Real-time Analytics</h3><p>Track team velocity and project progress with beautiful, live dashboards.</p></div>
+    <div class="feature"><div class="feature-icon">🔗</div><h3>200+ Integrations</h3><p>Connect Slack, GitHub, Figma, and every tool your team already loves.</p></div>
+    <div class="feature"><div class="feature-icon">🔒</div><h3>Enterprise Security</h3><p>SOC2 Type II certified with SSO, audit logs, and granular permissions.</p></div>
+    <div class="feature"><div class="feature-icon">⚡</div><h3>Blazing Fast</h3><p>Optimistic UI and offline-first design means no waiting — ever.</p></div>
+  </div>
+</section>
+
+<section class="pricing">
+  <h2>Simple, Honest Pricing</h2>
+  <p>Start free, scale when you're ready. No surprises.</p>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-tag">Starter</div>
+      <div class="plan-name">Free</div>
+      <div class="plan-price">$0<span>/mo</span></div>
+      <ul><li>Up to 10 users</li><li>5 projects</li><li>Basic analytics</li><li>Community support</li></ul>
+      <button class="plan-btn plan-btn-outline">Get Started</button>
+    </div>
+    <div class="plan popular">
+      <div class="plan-tag">Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">$12<span>/user/mo</span></div>
+      <ul><li>Unlimited users</li><li>Unlimited projects</li><li>AI features</li><li>Priority support</li><li>Advanced analytics</li></ul>
+      <button class="plan-btn plan-btn-filled">Start Free Trial</button>
+    </div>
+    <div class="plan">
+      <div class="plan-tag">Enterprise</div>
+      <div class="plan-name">Custom</div>
+      <div class="plan-price" style="font-size:2rem">Talk to us</div>
+      <ul><li>Custom contracts</li><li>SSO & SAML</li><li>SLA guarantee</li><li>Dedicated support</li></ul>
+      <button class="plan-btn plan-btn-outline">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Syncly Inc.</span>
+  <span>Privacy · Terms · Security · Status</span>
+  <span>Twitter · LinkedIn · GitHub</span>
+</footer>
+</body>
+</html>

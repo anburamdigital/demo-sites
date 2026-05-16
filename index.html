@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Demo Websites — Client Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d0d14;
+  --card:#13131f;
+  --border:#1e1e30;
+  --white:#f0f0f8;
+  --mid:#6b6b8a;
+  --accent:#6366f1;
+  --accent2:#ec4899;
+  --green:#22c55e;
+}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;line-height:1.6}
+
+/* ── HEADER ── */
+header{
+  text-align:center;
+  padding:5rem 2rem 3rem;
+  position:relative;
+  overflow:hidden;
+}
+.header-glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% -20%,#6366f133,transparent 60%);
+  pointer-events:none;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#6366f115;border:1px solid #6366f133;
+  padding:.4rem 1rem;border-radius:100px;
+  font-size:.75rem;font-weight:600;color:#a5b4fc;
+  margin-bottom:2rem;letter-spacing:.05em;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #22c55e44}50%{box-shadow:0 0 0 6px transparent}}
+header h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;letter-spacing:-.04em;margin-bottom:1rem}
+.grad{background:linear-gradient(135deg,#6366f1,#ec4899,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header p{font-size:1.05rem;color:var(--mid);max-width:560px;margin:0 auto}
+
+/* ── FILTER TABS ── */
+.filter-bar{
+  display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;
+  padding:2rem 2rem 1rem;
+}
+.filter{
+  padding:.45rem 1.1rem;border-radius:100px;font-size:.78rem;font-weight:600;
+  cursor:pointer;border:1px solid var(--border);background:transparent;
+  color:var(--mid);font-family:'Inter',sans-serif;transition:.2s;
+}
+.filter:hover{color:var(--white);border-color:var(--accent)}
+.filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ── GRID ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(360px,1fr));
+  gap:1.5rem;
+  padding:2rem;
+  max-width:1400px;margin:0 auto;
+}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+  transition:.3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);border-color:#6366f155;box-shadow:0 20px 60px #6366f115}
+
+/* preview window */
+.preview{
+  height:220px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;
+  border-bottom:1px solid var(--border);
+}
+.preview-label{
+  position:absolute;top:.8rem;left:.8rem;
+  background:var(--bg);border:1px solid var(--border);
+  font-size:.68rem;letter-spacing:.05em;padding:.25rem .6rem;border-radius:6px;
+  color:var(--mid);
+}
+.live-badge{
+  position:absolute;top:.8rem;right:.8rem;
+  background:#22c55e18;border:1px solid #22c55e44;
+  color:#22c55e;font-size:.65rem;font-weight:700;
+  letter-spacing:.1em;padding:.25rem .6rem;border-radius:6px;
+}
+.window-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:#0d0d14cc;backdrop-filter:blur(8px);
+  padding:.5rem 1rem;display:flex;gap:.4rem;align-items:center;
+}
+.w-dot{width:8px;height:8px;border-radius:50%}
+.url-bar{
+  flex:1;background:#1e1e30;border-radius:4px;
+  padding:.25rem .6rem;font-size:.65rem;color:var(--mid);
+  font-family:monospace;
+}
+
+/* card body */
+.card-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.type-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:.8rem;
+}
+.card-body h2{font-size:1.1rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em}
+.card-body p{font-size:.82rem;color:var(--mid);line-height:1.6;flex:1;margin-bottom:1.2rem}
+
+/* tech stack */
+.stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.tech{background:#1e1e30;font-size:.65rem;font-weight:600;letter-spacing:.05em;
+  padding:.2rem .5rem;border-radius:4px;color:#94a3b8}
+
+/* actions */
+.card-actions{display:flex;gap:.7rem}
+.btn-demo{
+  flex:1;padding:.6rem 0;text-align:center;text-decoration:none;
+  background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;
+  border-radius:8px;transition:.2s;letter-spacing:.02em;
+}
+.btn-demo:hover{background:#4f46e5}
+.btn-code{
+  padding:.6rem 1rem;background:#1e1e30;color:var(--mid);font-size:.78rem;
+  font-weight:600;border-radius:8px;text-decoration:none;transition:.2s;
+  display:flex;align-items:center;gap:.4rem;
+}
+.btn-code:hover{color:var(--white);background:#2a2a40}
+
+/* color themes per card */
+.theme-blue .preview{background:linear-gradient(135deg,#0f0f23,#1a1a3e)}
+.theme-gold .preview{background:linear-gradient(135deg,#1a1208,#2d1f0a)}
+.theme-red .preview{background:linear-gradient(135deg,#0f0a08,#2a1208)}
+.theme-violet .preview{background:linear-gradient(135deg,#0a0a1a,#1a0a28)}
+.theme-indigo .preview{background:linear-gradient(135deg,#0f1020,#181828)}
+.theme-paper .preview{background:linear-gradient(135deg,#2a2820,#1c1a14)}
+.theme-event .preview{background:linear-gradient(135deg,#08080d,#181015)}
+.theme-brown .preview{background:linear-gradient(135deg,#1a1208,#0d0a05)}
+.theme-orange .preview{background:linear-gradient(135deg,#0c0c0c,#1a0d05)}
+.theme-warm .preview{background:linear-gradient(135deg,#1c1814,#2a2218)}
+
+/* ── GITHUB GUIDE ── */
+.guide{
+  max-width:800px;margin:3rem auto;padding:0 2rem 4rem;
+}
+.guide-header{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;margin-bottom:1.5rem;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.guide-icon{font-size:2rem}
+.guide-header h2{font-size:1.3rem;font-weight:700;margin-bottom:.3rem}
+.guide-header p{color:var(--mid);font-size:.85rem}
+.steps{display:flex;flex-direction:column;gap:1rem}
+.step{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1.5rem;
+  display:grid;grid-template-columns:40px 1fr;gap:1rem;align-items:start;
+}
+.step-num{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:.85rem;flex-shrink:0;
+}
+.step h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.step p{font-size:.82rem;color:var(--mid);line-height:1.6;margin-bottom:.6rem}
+.code{
+  background:#0a0a12;border:1px solid #1e1e30;
+  border-radius:8px;padding:.8rem 1rem;
+  font-family:'SF Mono','Fira Code',monospace;font-size:.78rem;
+  color:#a5b4fc;overflow-x:auto;white-space:pre;
+}
+.tip{
+  background:#22c55e10;border:1px solid #22c55e22;
+  border-radius:8px;padding:.7rem 1rem;font-size:.78rem;color:#86efac;
+  margin-top:.6rem;display:flex;gap:.5rem;align-items:flex-start;
+}
+
+/* footer */
+.site-footer{text-align:center;padding:2rem;color:var(--mid);font-size:.8rem;border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-glow"></div>
+  <div class="badge"><span class="badge-dot"></span>10 Production-Ready Demo Sites</div>
+  <h1>Your Client<br><span class="grad">Website Showcase</span></h1>
+  <p>10 different website types, each fully designed in HTML, CSS & JavaScript — ready to host free on GitHub Pages.</p>
+</header>
+
+<div class="filter-bar">
+  <button class="filter active" onclick="filterCards('all',this)">All (10)</button>
+  <button class="filter" onclick="filterCards('business',this)">Business</button>
+  <button class="filter" onclick="filterCards('creative',this)">Creative</button>
+  <button class="filter" onclick="filterCards('ecom',this)">E-Commerce</button>
+  <button class="filter" onclick="filterCards('service',this)">Service</button>
+</div>
+
+<main class="grid" id="grid">
+
+  <!-- 1. Portfolio -->
+  <div class="card theme-blue" data-cat="creative">
+    <div class="preview">
+      🎨
+      <div class="preview-label">DEMO 01</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">portfolio/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#60a5fa">👤 Portfolio</div>
+      <h2>Personal Portfolio</h2>
+      <p>Elegant dark-cream editorial design for creative developers and designers. Features project grid, skills section, and about page.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Grid</span><span class="tech">CSS Animations</span><span class="tech">Google Fonts</span>
+      </div>
+      <div class="card-actions">
+        <a href="portfolio/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Restaurant -->
+  <div class="card theme-gold" data-cat="business">
+    <div class="preview">
+      🍽️
+      <div class="preview-label">DEMO 02</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">restaurant/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#fbbf24">🍷 Restaurant</div>
+      <h2>Fine Dining Restaurant</h2>
+      <p>Luxury dark-gold aesthetic for a French bistro. Includes full menu, about section, hours, and reservation call-to-action.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Variables</span><span class="tech">Flexbox</span><span class="tech">Google Fonts</span>
+      </div>
+      <div class="card-actions">
+        <a href="restaurant/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. E-Commerce -->
+  <div class="card theme-red" data-cat="ecom">
+    <div class="preview">
+      🛍️
+      <div class="preview-label">DEMO 03</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">ecommerce/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#f87171">🛒 E-Commerce</div>
+      <h2>Fashion E-Commerce</h2>
+      <p>Minimal fashion store with product grid, hover add-to-cart, promotional banners, newsletter signup, and category filters.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Hover</span><span class="tech">JavaScript</span><span class="tech">Grid Layout</span>
+      </div>
+      <div class="card-actions">
+        <a href="ecommerce/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Agency -->
+  <div class="card theme-violet" data-cat="business">
+    <div class="preview">
+      ⚡
+      <div class="preview-label">DEMO 04</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">agency/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#a78bfa">🚀 Agency</div>
+      <h2>Digital Agency</h2>
+      <p>Dark cyberpunk agency site with custom cursor, animated neon grid, service cards, portfolio grid, and stats counter.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Animations</span><span class="tech">Custom Cursor JS</span><span class="tech">Grid</span>
+      </div>
+      <div class="card-actions">
+        <a href="agency/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SaaS -->
+  <div class="card theme-indigo" data-cat="business">
+    <div class="preview">
+      📊
+      <div class="preview-label">DEMO 05</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">saas/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#818cf8">💻 SaaS</div>
+      <h2>SaaS Landing Page</h2>
+      <p>Clean startup landing page with app dashboard preview, feature grid, client logos, and tiered pricing table with hover effects.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Grid</span><span class="tech">App Mockup</span><span class="tech">Pricing Table</span>
+      </div>
+      <div class="card-actions">
+        <a href="saas/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Blog -->
+  <div class="card theme-paper" data-cat="creative">
+    <div class="preview">
+      📰
+      <div class="preview-label">DEMO 06</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">blog/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#d97706">✍️ Blog</div>
+      <h2>Editorial Blog / Magazine</h2>
+      <p>Newspaper-style editorial layout with featured story, sidebar articles, topic filters, sidebar widgets, and newsletter signup.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Grid</span><span class="tech">Editorial Layout</span><span class="tech">Serif Fonts</span>
+      </div>
+      <div class="card-actions">
+        <a href="blog/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Events -->
+  <div class="card theme-event" data-cat="service">
+    <div class="preview">
+      🎤
+      <div class="preview-label">DEMO 07</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">events/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#fbbf24">🎪 Events</div>
+      <h2>Conference / Events</h2>
+      <p>Bold conference site with live countdown timer, speaker grid, interactive schedule tabs, venue info, and ticket pricing tiers.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">Countdown JS</span><span class="tech">Tab Interface</span><span class="tech">Ticket Cards</span>
+      </div>
+      <div class="card-actions">
+        <a href="events/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Real Estate -->
+  <div class="card theme-brown" data-cat="service">
+    <div class="preview">
+      🏛️
+      <div class="preview-label">DEMO 08</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">realestate/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#b8924a">🏠 Real Estate</div>
+      <h2>Luxury Real Estate</h2>
+      <p>Sophisticated property agency site with search bar, property listing cards, agent profiles, and trust-building why-us section.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Grid</span><span class="tech">Property Cards</span><span class="tech">Search Bar</span>
+      </div>
+      <div class="card-actions">
+        <a href="realestate/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Fitness -->
+  <div class="card theme-orange" data-cat="service">
+    <div class="preview">
+      💪
+      <div class="preview-label">DEMO 09</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">fitness/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#f97316">🏋️ Fitness</div>
+      <h2>Fitness Studio</h2>
+      <p>High-energy gym website with class list, animated scrolling ticker, weekly schedule grid, trainer cards, and membership pricing.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Animation</span><span class="tech">Schedule Grid</span><span class="tech">JavaScript</span>
+      </div>
+      <div class="card-actions">
+        <a href="fitness/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Photography -->
+  <div class="card theme-warm" data-cat="creative">
+    <div class="preview">
+      📷
+      <div class="preview-label">DEMO 10</div>
+      <div class="live-badge">● LIVE</div>
+      <div class="window-bar">
+        <div class="w-dot" style="background:#ff5f57"></div>
+        <div class="w-dot" style="background:#febc2e"></div>
+        <div class="w-dot" style="background:#28c840"></div>
+        <div class="url-bar">photography/index.html</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="type-tag" style="color:#c8602a">📸 Photography</div>
+      <h2>Photography Portfolio</h2>
+      <p>Warm editorial photography portfolio with masonry gallery, hover overlays, category filters, services with pricing, and contact form.</p>
+      <div class="stack">
+        <span class="tech">HTML5</span><span class="tech">CSS Hover FX</span><span class="tech">Gallery Filter JS</span><span class="tech">Contact Form</span>
+      </div>
+      <div class="card-actions">
+        <a href="photography/index.html" class="btn-demo" target="_blank">🚀 View Demo</a>
+        <a href="#guide" class="btn-code">📂 Deploy</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── GITHUB GUIDE ── -->
+<section class="guide" id="guide">
+  <div class="guide-header">
+    <div class="guide-icon">🚀</div>
+    <div>
+      <h2>Deploy to GitHub Pages — Free Hosting in 5 Steps</h2>
+      <p>Host all 10 demo sites for free at <strong>yourusername.github.io/demo-sites</strong>. No credit card. No server. Completely free.</p>
+    </div>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h3>Create a GitHub Account</h3>
+        <p>Go to <strong>github.com</strong> and sign up for a free account if you don't have one already. Your username will be part of your site URL.</p>
+        <div class="tip">💡 Choose a professional username — it'll appear in your site URL</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Create a New Repository</h3>
+        <p>Click the "+" icon → "New repository". Name it <strong>demo-sites</strong> (or any name you like). Make it <strong>Public</strong> and click "Create repository".</p>
+        <div class="tip">💡 The repo must be Public for free GitHub Pages hosting</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Upload Your Files</h3>
+        <p>Click "uploading an existing file" link in the new repo. Drag and drop your entire <strong>demo-sites</strong> folder (all HTML files + subfolders). Commit the changes.</p>
+        <div class="code">File structure to upload:
+demo-sites/
+├── index.html          ← This showcase page
+├── portfolio/
+│   └── index.html
+├── restaurant/
+│   └── index.html
+├── ecommerce/
+│   └── index.html
+├── agency/
+│   └── index.html
+├── saas/
+│   └── index.html
+├── blog/
+│   └── index.html
+├── events/
+│   └── index.html
+├── realestate/
+│   └── index.html
+├── fitness/
+│   └── index.html
+└── photography/
+    └── index.html</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <h3>Enable GitHub Pages</h3>
+        <p>In your repo, go to <strong>Settings → Pages</strong>. Under "Source", select <strong>Deploy from a branch</strong>. Choose <strong>main</strong> branch and <strong>/ (root)</strong> folder. Click Save.</p>
+        <div class="tip">💡 GitHub will show a green banner with your live URL — usually takes 1-3 minutes</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div>
+        <h3>Share Your Live URL with Clients!</h3>
+        <p>Your showcase is now live at:</p>
+        <div class="code">https://YOUR-USERNAME.github.io/demo-sites/
+https://YOUR-USERNAME.github.io/demo-sites/portfolio/
+https://YOUR-USERNAME.github.io/demo-sites/restaurant/
+https://YOUR-USERNAME.github.io/demo-sites/ecommerce/
+https://YOUR-USERNAME.github.io/demo-sites/agency/
+https://YOUR-USERNAME.github.io/demo-sites/saas/
+https://YOUR-USERNAME.github.io/demo-sites/blog/
+https://YOUR-USERNAME.github.io/demo-sites/events/
+https://YOUR-USERNAME.github.io/demo-sites/realestate/
+https://YOUR-USERNAME.github.io/demo-sites/fitness/
+https://YOUR-USERNAME.github.io/demo-sites/photography/</div>
+        <div class="tip">🎉 Send the main index URL to clients — they can browse all 10 demos from there!</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>10 Demo Sites · Built with HTML, CSS & JavaScript · Free hosting via GitHub Pages</p>
+</footer>
+
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter').forEach(f => f.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = 'flex';
+      card.style.animation = 'none';
+      requestAnimationFrame(() => {
+        card.style.animation = '';
+      });
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>

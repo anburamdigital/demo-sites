@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mira Kosta — Photographer</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Letter+Gothic+Std&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f2ede8;--dark:#1c1814;--warm-gray:#8c8070;--accent:#c8602a}
+body{background:var(--bg);color:var(--dark);font-family:'Karla',sans-serif;font-weight:300}
+nav{padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;position:fixed;width:100%;z-index:100;mix-blend-mode:multiply}
+.logo{font-family:'EB Garamond',serif;font-size:1.2rem;letter-spacing:.1em}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{text-decoration:none;color:var(--dark);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;transition:.2s;opacity:.6}
+nav a:hover{opacity:1}
+.hero{display:grid;grid-template-columns:1fr 1fr;height:100vh}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:3rem 2.5rem;border-right:1px solid #c8bfb0}
+.hero-left h1{font-family:'EB Garamond',serif;font-size:clamp(3.5rem,7vw,6rem);line-height:1.05;margin-bottom:1rem;font-weight:400}
+.hero-left h1 em{font-style:italic;color:var(--accent)}
+.hero-left p{font-size:.88rem;line-height:1.8;color:var(--warm-gray);max-width:320px;margin-bottom:2rem}
+.hero-left a{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);text-decoration:none;border-bottom:1px solid var(--dark);padding-bottom:.2rem;align-self:flex-start;transition:.2s}
+.hero-left a:hover{color:var(--accent);border-color:var(--accent)}
+.hero-right{display:grid;grid-template-rows:1fr 1fr}
+.hero-img-1,.hero-img-2{background:linear-gradient(135deg,#d8cfc4,#bfb5a8);display:flex;align-items:center;justify-content:center;font-size:6rem;opacity:.4;position:relative;overflow:hidden}
+.hero-img-1{border-bottom:1px solid #c8bfb0}
+.img-label{position:absolute;bottom:1rem;left:1rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);opacity:.5}
+.category-bar{display:flex;border-bottom:1px solid #c8bfb0;overflow-x:auto}
+.cat-btn{padding:1rem 2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;color:var(--dark);cursor:pointer;font-family:'Karla',sans-serif;transition:.2s;opacity:.5;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.cat-btn:hover{opacity:1}
+.cat-btn.active{opacity:1;border-bottom-color:var(--dark)}
+.gallery{padding:3rem 2.5rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.gallery-item{overflow:hidden;cursor:pointer;position:relative}
+.gallery-item:nth-child(3n+1){aspect-ratio:.85}
+.gallery-item:nth-child(3n+2){aspect-ratio:1.2}
+.gallery-item:nth-child(3n+3){aspect-ratio:1}
+.gallery-img{width:100%;height:100%;background:linear-gradient(135deg,#d8cfc4,#bfb5a8);display:flex;align-items:center;justify-content:center;font-size:4rem;transition:.6s;filter:grayscale(20%)}
+.gallery-item:hover .gallery-img{transform:scale(1.05);filter:grayscale(0%)}
+.gallery-overlay{position:absolute;inset:0;background:var(--dark);opacity:0;transition:.3s;display:flex;align-items:flex-end;padding:1.5rem}
+.gallery-item:hover .gallery-overlay{opacity:.6}
+.overlay-text{color:#fff;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;position:absolute;bottom:1.5rem;left:1.5rem;opacity:0;transition:.3s;transform:translateY(10px)}
+.gallery-item:hover .overlay-text{opacity:1;transform:translateY(0)}
+.about{display:grid;grid-template-columns:1fr 1fr;padding:6rem 2.5rem;gap:6rem;border-top:1px solid #c8bfb0}
+.about-img{background:linear-gradient(135deg,#d8cfc4,#bfb5a8);aspect-ratio:.85;display:flex;align-items:center;justify-content:center;font-size:8rem;opacity:.35}
+.about-text{display:flex;flex-direction:column;justify-content:center}
+.about-text small{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:1.5rem}
+.about-text h2{font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin-bottom:2rem;font-weight:400}
+.about-text p{font-size:.9rem;line-height:1.85;color:var(--warm-gray);margin-bottom:1.5rem}
+.awards{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.award{border:1px solid #c8bfb0;padding:1rem}
+.award-name{font-size:.8rem;font-weight:500;margin-bottom:.2rem}
+.award-org{font-size:.72rem;color:var(--warm-gray)}
+.services{padding:6rem 2.5rem;background:var(--dark);color:var(--bg);display:grid;grid-template-columns:1fr 2fr;gap:6rem}
+.services h2{font-family:'EB Garamond',serif;font-size:3rem;font-weight:400;line-height:1.1}
+.services-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#ffffff11;align-content:start}
+.service-item{background:var(--dark);padding:2rem 1.5rem;transition:.3s}
+.service-item:hover{background:#1f1c18}
+.service-item h3{font-family:'EB Garamond',serif;font-size:1.3rem;margin-bottom:.5rem;font-style:italic}
+.service-item p{font-size:.8rem;opacity:.55;line-height:1.6;margin-bottom:.8rem}
+.service-item .price{font-size:.78rem;color:var(--accent);letter-spacing:.1em}
+.contact{padding:8rem 2.5rem;text-align:center}
+.contact h2{font-family:'EB Garamond',serif;font-size:clamp(3rem,8vw,7rem);font-weight:400;font-style:italic;color:var(--accent);margin-bottom:1rem}
+.contact p{color:var(--warm-gray);font-size:.95rem;margin-bottom:3rem}
+.contact-form{max-width:500px;margin:0 auto}
+.contact-form input,.contact-form textarea{width:100%;background:transparent;border:none;border-bottom:1px solid #c8bfb0;padding:.8rem 0;font-family:'Karla',sans-serif;font-size:.9rem;color:var(--dark);margin-bottom:1.5rem;outline:none;transition:.2s}
+.contact-form input:focus,.contact-form textarea:focus{border-bottom-color:var(--dark)}
+.contact-form textarea{height:100px;resize:none}
+.contact-form button{background:var(--dark);color:var(--bg);padding:1rem 3rem;font-family:'Karla',sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:.2s}
+.contact-form button:hover{background:var(--accent)}
+footer{padding:2rem 2.5rem;border-top:1px solid #c8bfb0;display:flex;justify-content:space-between;font-size:.72rem;color:var(--warm-gray);letter-spacing:.08em}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Mira Kosta</div>
+  <ul>
+    <li><a href="#gallery">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1>Moments<br>Made<br><em>Eternal</em></h1>
+    <p>Portrait and editorial photographer based in Copenhagen. Capturing the quiet power in everyday moments.</p>
+    <a href="#gallery">View Portfolio</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-1">🌿<div class="img-label">Portraits · 2025</div></div>
+    <div class="hero-img-2">🌸<div class="img-label">Editorial · 2025</div></div>
+  </div>
+</section>
+
+<div class="category-bar">
+  <button class="cat-btn active">All Work</button>
+  <button class="cat-btn">Portraits</button>
+  <button class="cat-btn">Editorial</button>
+  <button class="cat-btn">Weddings</button>
+  <button class="cat-btn">Lifestyle</button>
+  <button class="cat-btn">Travel</button>
+</div>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gallery-img">🌿</div><div class="gallery-overlay"><div class="overlay-text">Portrait Series · 2025</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">🌅</div><div class="gallery-overlay"><div class="overlay-text">Golden Hour · Editorial</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">🌸</div><div class="gallery-overlay"><div class="overlay-text">Spring Wedding · 2024</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">🌊</div><div class="gallery-overlay"><div class="overlay-text">Coastal Lifestyle</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">🏔</div><div class="gallery-overlay"><div class="overlay-text">Mountain Travel · Iceland</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">🌙</div><div class="gallery-overlay"><div class="overlay-text">Night Portrait · Studio</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">☀️</div><div class="gallery-overlay"><div class="overlay-text">Summer Editorial</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">🍂</div><div class="gallery-overlay"><div class="overlay-text">Autumn Collection</div></div></div>
+    <div class="gallery-item"><div class="gallery-img">❄️</div><div class="gallery-overlay"><div class="overlay-text">Winter Portraits · Norway</div></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-img">📷</div>
+  <div class="about-text">
+    <small>About the Photographer</small>
+    <h2>Finding beauty in stillness and light</h2>
+    <p>With over a decade behind the lens, I've built my practice around a simple belief: every person has a story worth telling beautifully. My work has appeared in Vogue Scandinavia, Kinfolk, and The New York Times Style.</p>
+    <p>I work with individuals, couples, brands, and publications across Europe and North America, bringing an unhurried, intimate approach to every project.</p>
+    <div class="awards">
+      <div class="award"><div class="award-name">Photographer of the Year</div><div class="award-org">Nordic Photography Awards 2024</div></div>
+      <div class="award"><div class="award-name">Editorial Excellence</div><div class="award-org">PDN Magazine 2023</div></div>
+      <div class="award"><div class="award-name">Best Portrait Series</div><div class="award-org">International Photography Awards</div></div>
+      <div class="award"><div class="award-name">Rising Talent</div><div class="award-org">World Photography Organisation</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div><h2>What I Offer</h2></div>
+  <div class="services-list">
+    <div class="service-item"><h3>Portrait Sessions</h3><p>Personal, family, or professional portraits in studio or on location.</p><div class="price">From €450</div></div>
+    <div class="service-item"><h3>Wedding Photography</h3><p>Full-day coverage with a second shooter. Documentary + portrait style.</p><div class="price">From €2,800</div></div>
+    <div class="service-item"><h3>Editorial & Magazine</h3><p>Story-driven imagery for publications, brands, and campaigns.</p><div class="price">Day rate: €1,200</div></div>
+    <div class="service-item"><h3>Brand & Commercial</h3><p>Product, lifestyle, and campaign photography for brands.</p><div class="price">From €900/day</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's Create</h2>
+  <p>Available for bookings in Copenhagen, Stockholm, and internationally.</p>
+  <div class="contact-form">
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email Address">
+    <input type="text" placeholder="Project Type">
+    <textarea placeholder="Tell me about your project..."></textarea>
+    <button>Send Message</button>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Mira Kosta Photography</span>
+  <span>Copenhagen, Denmark · Available Worldwide</span>
+  <span>Instagram · Pinterest · Behance</span>
+</footer>
+
+<script>
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

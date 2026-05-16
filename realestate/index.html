@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Homes — Luxury Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#1a1610;--cream:#faf7f2;--gold:#b8924a;--stone:#8a8070;--light:#f0ebe0}
+body{background:var(--cream);color:var(--dark);font-family:'Barlow',sans-serif}
+nav{background:var(--dark);padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{font-family:'Bodoni Moda',serif;font-size:1.3rem;color:var(--cream);letter-spacing:.05em}
+.logo span{color:var(--gold);font-style:italic}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav a{text-decoration:none;color:var(--cream);font-size:.82rem;font-weight:400;opacity:.7;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+nav a:hover{opacity:1;color:var(--gold)}
+.contact-nav{border:1px solid var(--gold);color:var(--gold);padding:.5rem 1.5rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-family:'Barlow',sans-serif;background:transparent;cursor:pointer;transition:.2s}
+.contact-nav:hover{background:var(--gold);color:var(--dark)}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:85vh}
+.hero-left{background:var(--dark);color:var(--cream);padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-left h1{font-family:'Bodoni Moda',serif;font-size:clamp(3rem,5vw,4.5rem);line-height:1.1;margin-bottom:2rem;font-weight:400}
+.hero-left h1 em{color:var(--gold);font-style:italic}
+.hero-left p{font-size:.95rem;line-height:1.8;opacity:.65;margin-bottom:3rem;max-width:380px}
+.search-bar{background:#ffffff15;border:1px solid #ffffff22;padding:1rem 1.5rem;display:flex;gap:1rem;align-items:center}
+.search-bar select,.search-bar input{background:transparent;border:none;color:var(--cream);font-family:'Barlow',sans-serif;font-size:.85rem;outline:none;flex:1}
+.search-bar select option{background:var(--dark)}
+.search-bar button{background:var(--gold);color:var(--dark);border:none;padding:.6rem 1.2rem;font-family:'Barlow',sans-serif;font-weight:600;font-size:.78rem;cursor:pointer;white-space:nowrap;letter-spacing:.05em}
+.hero-right{position:relative;overflow:hidden}
+.hero-img{width:100%;height:100%;background:linear-gradient(160deg,#3a3020,#1a1610);display:flex;align-items:center;justify-content:center;font-size:10rem;color:var(--gold);opacity:.15}
+.hero-stat-bar{position:absolute;bottom:0;left:0;right:0;background:var(--cream);padding:1.5rem 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.stat{text-align:center}
+.stat-num{font-family:'Bodoni Moda',serif;font-size:2rem;color:var(--gold)}
+.stat-label{font-size:.72rem;color:var(--stone);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem}
+.listings{padding:6rem 4rem}
+.listings-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.listings-header h2{font-family:'Bodoni Moda',serif;font-size:2.8rem;font-weight:400}
+.view-all{color:var(--gold);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:.1rem}
+.listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.listing-card{background:#fff;box-shadow:0 4px 20px #1a161011;overflow:hidden;transition:.3s;cursor:pointer}
+.listing-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px #1a161022}
+.listing-img{height:250px;background:linear-gradient(135deg,#3a3020,#1a1610);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.listing-badge{position:absolute;top:1rem;left:1rem;background:var(--gold);color:#fff;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .7rem}
+.listing-badge.for-sale{background:var(--dark)}
+.listing-info{padding:1.5rem}
+.listing-price{font-family:'Bodoni Moda',serif;font-size:1.8rem;color:var(--dark);margin-bottom:.3rem}
+.listing-address{font-size:.85rem;color:var(--stone);margin-bottom:1rem}
+.listing-specs{display:flex;gap:1.5rem;font-size:.78rem;color:var(--stone);border-top:1px solid var(--light);padding-top:.8rem}
+.spec{display:flex;align-items:center;gap:.3rem}
+.why{background:var(--dark);color:var(--cream);padding:8rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.why h2{font-family:'Bodoni Moda',serif;font-size:3.5rem;font-weight:400;line-height:1.1;margin-bottom:2rem}
+.why h2 em{color:var(--gold);font-style:italic}
+.why p{opacity:.65;line-height:1.85;margin-bottom:2rem;font-size:.95rem}
+.why-points{list-style:none;margin-top:1.5rem}
+.why-points li{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #ffffff0f;font-size:.85rem;opacity:.75}
+.why-points li .icon{color:var(--gold);font-size:1.2rem;flex-shrink:0;margin-top:.1rem}
+.agents{padding:6rem 4rem;text-align:center}
+.agents h2{font-family:'Bodoni Moda',serif;font-size:2.8rem;font-weight:400;margin-bottom:3rem}
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.agent-card{padding:2rem 1rem}
+.agent-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--light),var(--stone));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1rem}
+.agent-card h3{font-family:'Bodoni Moda',serif;font-size:1.1rem;margin-bottom:.2rem}
+.agent-card p{font-size:.78rem;color:var(--gold);margin-bottom:.3rem}
+.agent-card small{font-size:.72rem;color:var(--stone)}
+footer{background:var(--dark);color:var(--cream);padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;opacity:.6}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Prestige <span>Homes</span></div>
+  <ul>
+    <li><a href="#">Buy</a></li>
+    <li><a href="#">Rent</a></li>
+    <li><a href="#">Sell</a></li>
+    <li><a href="#">New Developments</a></li>
+    <li><a href="#">Agents</a></li>
+  </ul>
+  <button class="contact-nav">Contact Us</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Luxury Real Estate · Est. 2005</div>
+    <h1>Find Your <em>Perfect</em><br>Dream Home</h1>
+    <p>Exclusive properties curated for discerning buyers. From city penthouses to coastal estates.</p>
+    <div class="search-bar">
+      <select><option>For Sale</option><option>For Rent</option></select>
+      <input type="text" placeholder="Enter city, neighborhood or address...">
+      <button>Search</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img">🏛</div>
+    <div class="hero-stat-bar">
+      <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Properties</div></div>
+      <div class="stat"><div class="stat-num">18 yrs</div><div class="stat-label">Experience</div></div>
+      <div class="stat"><div class="stat-num">$4.2B</div><div class="stat-label">Sales Volume</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="listings">
+  <div class="listings-header">
+    <h2>Featured Properties</h2>
+    <a href="#" class="view-all">View All Listings</a>
+  </div>
+  <div class="listings-grid">
+    <div class="listing-card">
+      <div class="listing-img">🏙<div class="listing-badge">New</div></div>
+      <div class="listing-info">
+        <div class="listing-price">$4,250,000</div>
+        <div class="listing-address">840 Park Avenue, Upper East Side, NYC</div>
+        <div class="listing-specs">
+          <div class="spec">🛏 4 beds</div>
+          <div class="spec">🛁 3.5 baths</div>
+          <div class="spec">📐 3,200 sqft</div>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card">
+      <div class="listing-img">🌊<div class="listing-badge for-sale">Featured</div></div>
+      <div class="listing-info">
+        <div class="listing-price">$8,900,000</div>
+        <div class="listing-address">12 Ocean View Drive, The Hamptons, NY</div>
+        <div class="listing-specs">
+          <div class="spec">🛏 6 beds</div>
+          <div class="spec">🛁 5 baths</div>
+          <div class="spec">📐 5,800 sqft</div>
+        </div>
+      </div>
+    </div>
+    <div class="listing-card">
+      <div class="listing-img">🌿<div class="listing-badge">New</div></div>
+      <div class="listing-info">
+        <div class="listing-price">$2,750,000</div>
+        <div class="listing-address">3 Maple Lane, Greenwich, Connecticut</div>
+        <div class="listing-specs">
+          <div class="spec">🛏 5 beds</div>
+          <div class="spec">🛁 4 baths</div>
+          <div class="spec">📐 4,100 sqft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div>
+    <h2>Why Choose<br><em>Prestige</em> Homes?</h2>
+    <p>For 18 years, we've been the trusted partner for buyers and sellers of exceptional properties. Our white-glove service and market expertise set us apart.</p>
+    <ul class="why-points">
+      <li><div class="icon">🏆</div><div>Ranked #1 luxury real estate firm in the Northeast for five consecutive years by Real Estate Magazine.</div></li>
+      <li><div class="icon">🔍</div><div>Access to off-market properties and pre-listings unavailable through other agencies.</div></li>
+      <li><div class="icon">🤝</div><div>Dedicated concierge team supporting every step from search to closing and beyond.</div></li>
+      <li><div class="icon">📊</div><div>Data-driven pricing strategy that achieves 98.7% of asking price on average.</div></li>
+    </ul>
+  </div>
+  <div style="background:linear-gradient(135deg,#3a3020,#1a1610);aspect-ratio:.85;display:flex;align-items:center;justify-content:center;font-size:12rem;color:var(--gold);opacity:.15">🏛</div>
+</section>
+
+<section class="agents">
+  <h2>Meet Our Agents</h2>
+  <div class="agents-grid">
+    <div class="agent-card"><div class="agent-avatar">👩‍💼</div><h3>Victoria Chase</h3><p>Senior Partner</p><small>142 Properties Sold</small></div>
+    <div class="agent-card"><div class="agent-avatar">👨‍💼</div><h3>Robert Hargrove</h3><p>Luxury Specialist</p><small>98 Properties Sold</small></div>
+    <div class="agent-card"><div class="agent-avatar">👩‍🦱</div><h3>Isabelle Moreau</h3><p>International Sales</p><small>215 Properties Sold</small></div>
+    <div class="agent-card"><div class="agent-avatar">🧑‍💼</div><h3>James Wellington</h3><p>New Developments</p><small>76 Properties Sold</small></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Prestige Homes. All rights reserved.</span>
+  <span>Privacy Policy · Terms · Fair Housing Notice</span>
+  <span>info@prestigehomes.com · +1 (212) 555-0100</span>
+</footer>
+</body>
+</html>

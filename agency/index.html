@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLUX Studio — Digital Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0f;--white:#f0f0f5;--neon:#00ff88;--purple:#7c3aed;--mid:#666}
+body{background:var(--bg);color:var(--white);font-family:'Space Grotesk',sans-serif;cursor:none}
+.cursor{position:fixed;width:12px;height:12px;background:var(--neon);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+nav{padding:1.5rem 3rem;display:flex;justify-content:space-between;align-items:center;position:fixed;width:100%;z-index:100}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.1em;color:var(--neon)}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav a{text-decoration:none;color:var(--white);font-size:.85rem;font-weight:500;transition:.2s;opacity:.7}
+nav a:hover{opacity:1;color:var(--neon)}
+.cta-nav{border:1px solid var(--neon);color:var(--neon);padding:.5rem 1.5rem;font-family:'Space Grotesk',sans-serif;font-size:.82rem;background:transparent;cursor:none;transition:.2s}
+.cta-nav:hover{background:var(--neon);color:var(--bg)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 3rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 70% 50%,#7c3aed22,transparent 60%)}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:#ffffff0a;border:1px solid #ffffff15;padding:.5rem 1rem;border-radius:100px;font-size:.75rem;margin-bottom:2rem;color:var(--neon)}
+.dot{width:6px;height:6px;background:var(--neon);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,13vw,12rem);line-height:.88;letter-spacing:-.01em;margin-bottom:2rem}
+.hero h1 .highlight{color:transparent;-webkit-text-stroke:1px var(--neon)}
+.hero p{font-size:1.1rem;opacity:.6;line-height:1.7;max-width:500px;margin-bottom:3rem}
+.hero-btns{display:flex;gap:1rem;align-items:center}
+.btn-neon{background:var(--neon);color:var(--bg);padding:1rem 2.5rem;font-weight:700;font-size:.85rem;letter-spacing:.05em;cursor:none;border:none;font-family:'Space Grotesk',sans-serif;transition:.3s}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 0 30px #00ff8844}
+.btn-ghost{color:var(--white);font-size:.85rem;opacity:.6;cursor:none;text-decoration:none;transition:.2s}
+.btn-ghost:hover{opacity:1;color:var(--neon)}
+.counter{position:absolute;right:3rem;bottom:4rem;display:flex;gap:3rem}
+.count-item{text-align:center}
+.count-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:var(--neon);line-height:1}
+.count-label{font-size:.72rem;opacity:.5;letter-spacing:.2em;text-transform:uppercase;margin-top:.3rem}
+.services{padding:8rem 3rem}
+.section-label{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--neon);margin-bottom:1rem}
+.services h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);margin-bottom:4rem;line-height:1}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff0f}
+.service-card{background:var(--bg);padding:3rem 2.5rem;transition:.4s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#7c3aed11,transparent);opacity:0;transition:.4s}
+.service-card:hover::before{opacity:1}
+.service-card:hover{border-top:2px solid var(--neon)}
+.service-icon{font-size:2.5rem;margin-bottom:1.5rem}
+.service-card h3{font-size:1.3rem;font-weight:700;margin-bottom:1rem}
+.service-card p{font-size:.85rem;line-height:1.7;opacity:.55}
+.work{padding:8rem 3rem}
+.work-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem}
+.work-header h2{font-family:'Bebas Neue',sans-serif;font-size:5rem}
+.work-grid{display:grid;grid-template-columns:2fr 1fr;gap:1px;background:#ffffff0f}
+.work-item{background:var(--bg);position:relative;overflow:hidden;cursor:none}
+.work-item-inner{height:350px;display:flex;align-items:flex-end;padding:2rem;background:linear-gradient(135deg,#7c3aed33,#0a0a0f);transition:.4s}
+.work-item:hover .work-item-inner{background:linear-gradient(135deg,#7c3aed55,#0a0a0f)}
+.work-info h3{font-size:1.3rem;font-weight:700;margin-bottom:.3rem}
+.work-info p{font-size:.78rem;color:var(--neon);letter-spacing:.1em}
+.second-col{display:grid;grid-rows:1fr 1fr}
+.second-col .work-item-inner{height:175px}
+.cta-section{padding:8rem 3rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(circle,#7c3aed33,transparent 60%)}
+.cta-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,10vw,9rem);line-height:.9;position:relative;z-index:1;margin-bottom:2rem}
+footer{padding:2rem 3rem;display:flex;justify-content:space-between;border-top:1px solid #ffffff0f;font-size:.78rem;opacity:.4}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<nav>
+  <div class="logo">FLUX</div>
+  <ul>
+    <li><a href="#">Work</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Journal</a></li>
+  </ul>
+  <button class="cta-nav">Start a Project</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="dot"></span> Available for Projects · 2025</div>
+    <h1>WE BUILD<br><span class="highlight">DIGITAL</span><br>FUTURES</h1>
+    <p>A creative-tech agency crafting bold digital experiences for brands that refuse to be ordinary.</p>
+    <div class="hero-btns">
+      <button class="btn-neon">See Our Work</button>
+      <a href="#" class="btn-ghost">Watch Reel →</a>
+    </div>
+  </div>
+  <div class="counter">
+    <div class="count-item"><div class="count-num">180+</div><div class="count-label">Projects Done</div></div>
+    <div class="count-item"><div class="count-num">12</div><div class="count-label">Awards Won</div></div>
+    <div class="count-item"><div class="count-num">8yr</div><div class="count-label">Experience</div></div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-label">What We Do</div>
+  <h2>Our<br>Services</h2>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">⚡</div><h3>Brand Strategy</h3><p>We define who you are and why you matter, building foundations that last decades.</p></div>
+    <div class="service-card"><div class="service-icon">🎨</div><h3>UI/UX Design</h3><p>Interfaces that don't just look good — they convert, retain, and delight.</p></div>
+    <div class="service-card"><div class="service-icon">💻</div><h3>Web Development</h3><p>Performance-first builds using modern tech stacks that scale without limits.</p></div>
+    <div class="service-card"><div class="service-icon">📱</div><h3>Mobile Apps</h3><p>Native and cross-platform apps that users actually open every day.</p></div>
+    <div class="service-card"><div class="service-icon">🚀</div><h3>Digital Marketing</h3><p>Data-driven campaigns that put your brand in front of the right people.</p></div>
+    <div class="service-card"><div class="service-icon">🤖</div><h3>AI Integration</h3><p>Intelligent automation and AI features that give you an unfair advantage.</p></div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="work-header">
+    <h2>Selected Work</h2>
+    <a href="#" style="color:var(--neon);font-size:.85rem;text-decoration:none">View All Projects →</a>
+  </div>
+  <div class="work-grid">
+    <div class="work-item">
+      <div class="work-item-inner" style="background:linear-gradient(135deg,#7c3aed44,#0a0a0f)">
+        <div class="work-info"><h3>NovaTech — Brand Overhaul</h3><p>Branding · Web · Strategy</p></div>
+      </div>
+    </div>
+    <div class="second-col">
+      <div class="work-item"><div class="work-item-inner" style="background:linear-gradient(135deg,#00ff8833,#0a0a0f)"><div class="work-info"><h3>Lumex App</h3><p>Mobile · UI/UX</p></div></div></div>
+      <div class="work-item"><div class="work-item-inner" style="background:linear-gradient(135deg,#e63946aa,#0a0a0f88)"><div class="work-info"><h3>Solaris Shop</h3><p>E-Commerce · Dev</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>READY TO<br>BUILD SOMETHING<br>GREAT?</h2>
+  <button class="btn-neon" style="position:relative;z-index:1">Let's Talk →</button>
+</section>
+
+<footer>
+  <span>© 2025 FLUX Studio</span>
+  <span>hello@fluxstudio.io</span>
+  <span>Twitter · LinkedIn · Dribbble</span>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+</script>
+</body>
+</html>

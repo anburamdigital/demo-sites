@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Soleil — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#1a1208;--warm:#f9f4ec;--gold:#c9a84c;--muted:#8a7a60}
+body{background:var(--dark);color:var(--warm);font-family:'Jost',sans-serif;font-weight:300}
+nav{position:fixed;top:0;width:100%;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:linear-gradient(var(--dark),transparent)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav a{text-decoration:none;color:var(--warm);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s;opacity:.8}
+nav a:hover{color:var(--gold);opacity:1}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at center,#3a2a0a 0%,var(--dark) 70%)}
+.hero-content{position:relative;z-index:1}
+.hero-tag{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:.8}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,9rem);line-height:.9;font-weight:300;margin-bottom:2rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:1rem;opacity:.6;margin-bottom:3rem;letter-spacing:.05em}
+.divider{width:60px;height:1px;background:var(--gold);margin:0 auto 2rem}
+.reserve-btn{border:1px solid var(--gold);color:var(--gold);padding:1rem 3rem;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;background:transparent;cursor:pointer;font-family:'Jost',sans-serif;transition:.3s}
+.reserve-btn:hover{background:var(--gold);color:var(--dark)}
+.menu-section{padding:8rem 4rem;text-align:center}
+.section-tag{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-tag::before,.section-tag::after{content:'— ';opacity:.5}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;margin-bottom:4rem}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:900px;margin:0 auto}
+.menu-category{padding:3rem;border:1px solid #ffffff11;transition:.3s}
+.menu-category:hover{border-color:#c9a84c33;background:#ffffff04}
+.menu-category h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);margin-bottom:1.5rem;font-style:italic}
+.dish{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #ffffff08;font-size:.85rem}
+.dish-name{opacity:.9}
+.dish-price{color:var(--gold);font-size:.8rem}
+.about-section{display:grid;grid-template-columns:1fr 1fr;min-height:70vh}
+.about-img{background:linear-gradient(135deg,#3a2a0a,#1a1208);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:6rem;color:var(--gold);opacity:.2}
+.about-text{padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;margin-bottom:2rem;line-height:1.2}
+.about-text p{opacity:.65;line-height:1.9;font-size:.9rem;margin-bottom:1.5rem}
+.hours{padding:6rem 4rem;text-align:center;border-top:1px solid #ffffff0f}
+.hours-grid{display:grid;grid-template-columns:repeat(3,1fr);max-width:700px;margin:3rem auto 0;gap:2rem}
+.hour-item{padding:2rem;border:1px solid #ffffff0a}
+.hour-item h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);margin-bottom:.5rem}
+.hour-item p{font-size:.8rem;opacity:.6;line-height:1.6}
+footer{padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff0f;font-size:.75rem;opacity:.4;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Maison Soleil</div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#hours">Visit</a></li>
+    <li><a href="#reserve"><button class="reserve-btn" style="padding:.5rem 1.5rem">Reserve</button></a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Est. 2018 · Paris-Inspired Cuisine</div>
+    <h1>Where Every<br>Meal Becomes<br><em>A Memory</em></h1>
+    <div class="divider"></div>
+    <p>Seasonal tasting menus · Private dining · Wine pairings</p>
+    <button class="reserve-btn" id="reserve">Reserve Your Table</button>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="section-tag">Curated Selections</div>
+  <h2>Tonight's Menu</h2>
+  <div class="menu-grid">
+    <div class="menu-category">
+      <h3>Entrées</h3>
+      <div class="dish"><span class="dish-name">Foie Gras Torchon</span><span class="dish-price">$28</span></div>
+      <div class="dish"><span class="dish-name">Burrata & Heirloom Tomato</span><span class="dish-price">$22</span></div>
+      <div class="dish"><span class="dish-name">Lobster Bisque</span><span class="dish-price">$26</span></div>
+      <div class="dish"><span class="dish-name">Truffle Arancini</span><span class="dish-price">$19</span></div>
+    </div>
+    <div class="menu-category">
+      <h3>Mains</h3>
+      <div class="dish"><span class="dish-name">Duck Confit</span><span class="dish-price">$48</span></div>
+      <div class="dish"><span class="dish-name">Pan-seared Halibut</span><span class="dish-price">$52</span></div>
+      <div class="dish"><span class="dish-name">Wagyu Filet</span><span class="dish-price">$85</span></div>
+      <div class="dish"><span class="dish-name">Wild Mushroom Risotto</span><span class="dish-price">$38</span></div>
+    </div>
+    <div class="menu-category">
+      <h3>Desserts</h3>
+      <div class="dish"><span class="dish-name">Crème Brûlée</span><span class="dish-price">$14</span></div>
+      <div class="dish"><span class="dish-name">Chocolate Fondant</span><span class="dish-price">$16</span></div>
+      <div class="dish"><span class="dish-name">Tarte Tatin</span><span class="dish-price">$15</span></div>
+    </div>
+    <div class="menu-category">
+      <h3>Wine Pairings</h3>
+      <div class="dish"><span class="dish-name">Sommelier Selection</span><span class="dish-price">$65</span></div>
+      <div class="dish"><span class="dish-name">Burgundy Flight</span><span class="dish-price">$85</span></div>
+      <div class="dish"><span class="dish-name">Champagne Experience</span><span class="dish-price">$95</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-img">🍷</div>
+  <div class="about-text">
+    <div class="section-tag" style="text-align:left;margin-bottom:1rem">Our Philosophy</div>
+    <h2>Food Is Our Language Of Love</h2>
+    <p>Founded by Chef Isabelle Laurent, Maison Soleil brings the warmth of a Provençal kitchen to the heart of the city. Every dish tells a story rooted in tradition, elevated by innovation.</p>
+    <p>We source exclusively from local farms, changing our menu with the seasons to honor what the earth provides at its peak.</p>
+    <button class="reserve-btn">Meet Chef Isabelle</button>
+  </div>
+</section>
+
+<section class="hours" id="hours">
+  <div class="section-tag">Find Us</div>
+  <h2>Hours & Location</h2>
+  <div class="hours-grid">
+    <div class="hour-item"><h4>Lunch</h4><p>Tuesday – Friday<br>12:00 – 14:30</p></div>
+    <div class="hour-item"><h4>Dinner</h4><p>Tuesday – Sunday<br>18:00 – 23:00</p></div>
+    <div class="hour-item"><h4>Location</h4><p>42 Rue de la Paix<br>Downtown District</p></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Maison Soleil</span>
+  <span>reservations@maisonsoleil.com · +1 (555) 234-5678</span>
+  <span>Instagram · Facebook</span>
+</footer>
+</body>
+</html>
